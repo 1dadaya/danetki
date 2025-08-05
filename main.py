@@ -36,7 +36,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 Зарабатывай **нейроны** 🧠 и трать их на подсказки.  
 Удачи, детектив! 🔍
 """
-    await update.message.reply_text(welcome_text, parse_mode="Markdown")
+    await update.message.reply_text(welcome_text, parse_mode="HTML")
 
 # ──────────────────── Новая загадка ────────────────────
 async def new_puzzle(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -52,7 +52,7 @@ async def new_puzzle(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"💡 Решение: `/{config.COMMANDS['solve_puzzle']} твое решение`\n"
             f"🛒 Подсказки: `/{config.COMMANDS['shop']}`\n"
         )
-        await update.message.reply_text(text, parse_mode="Markdown")
+        await update.message.reply_text(text, parse_mode="HTML")
     except Exception as err:
         await update.message.reply_text(f"❌ Ошибка: {err}")
 
@@ -65,14 +65,14 @@ async def ask_question(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not context.args:
         await update.message.reply_text(
             f"❓ Пример: `/{config.COMMANDS['ask_question']} это связано с багом?`",
-            parse_mode="Markdown",
+            parse_mode="HTML",
         )
         return
 
     question = " ".join(context.args)
     try:
         answer = game_manager.ask_question(chat_id, user_id, username, question)
-        await update.message.reply_text(answer, parse_mode="Markdown")
+        await update.message.reply_text(answer, parse_mode="HTML")
     except Exception as err:
         await update.message.reply_text(f"❌ Ошибка: {err}")
 
@@ -85,14 +85,14 @@ async def solve_puzzle(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not context.args:
         await update.message.reply_text(
             f"💡 Пример: `/{config.COMMANDS['solve_puzzle']} это был hello world`",
-            parse_mode="Markdown",
+            parse_mode="HTML",
         )
         return
 
     solution = " ".join(context.args)
     try:
         result = game_manager.solve_puzzle(chat_id, user_id, username, solution)
-        await update.message.reply_text(result, parse_mode="Markdown")
+        await update.message.reply_text(result, parse_mode="HTML")
     except Exception as err:
         await update.message.reply_text(f"❌ Ошибка: {err}")
 
@@ -111,7 +111,7 @@ async def shop(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"❌ Исключение – {config.HINT_PRICES['exclusion']} 🧠  → "
         f"`/{config.COMMANDS['buy_hint']} exclusion`\n"
     )
-    await update.message.reply_text(txt, parse_mode="Markdown")
+    await update.message.reply_text(txt, parse_mode="HTML")
 
 # ──────────────────── Купить подсказку ────────────────────
 async def buy_hint(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -120,14 +120,14 @@ async def buy_hint(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if not context.args:
         await update.message.reply_text(
-            "🛒 Пример: `/insight leading`", parse_mode="Markdown"
+            "🛒 Пример: `/insight leading`", parse_mode="HTML"
         )
         return
 
     hint_type = context.args[0].lower()
     try:
         result = game_manager.buy_hint(chat_id, user_id, hint_type)
-        await update.message.reply_text(result, parse_mode="Markdown")
+        await update.message.reply_text(result, parse_mode="HTML")
     except Exception as err:
         await update.message.reply_text(f"❌ Ошибка: {err}")
 
@@ -148,7 +148,7 @@ async def stats(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"❓ Вопросов: {questions}\n"
         f"📈 Win-rate: {win_rate:.1f}%"
     )
-    await update.message.reply_text(txt, parse_mode="Markdown")
+    await update.message.reply_text(txt, parse_mode="HTML")
 
 # ──────────────────── Лидеры ────────────────────
 async def leaderboard(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -163,13 +163,13 @@ async def leaderboard(update: Update, context: ContextTypes.DEFAULT_TYPE):
         medal = medals[i] if i < len(medals) else "🔹"
         win_rate = (wins / games * 100) if games else 0
         text += f"{medal} {name} — {wins}🏆 | {win_rate:.1f}% | {neurons}🧠\n"
-    await update.message.reply_text(text, parse_mode="Markdown")
+    await update.message.reply_text(text, parse_mode="HTML")
 
 # ──────────────────── Статус игры ────────────────────
 async def game_status(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat_id = update.effective_chat.id
     status = game_manager.get_game_status(chat_id)
-    await update.message.reply_text(status, parse_mode="Markdown")
+    await update.message.reply_text(status, parse_mode="HTML")
 
 # ──────────────────── MAIN ────────────────────
 def main():
