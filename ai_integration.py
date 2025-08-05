@@ -6,7 +6,7 @@ import re
 class AIDetective:
     def __init__(self):
         genai.configure(api_key=config.GOOGLE_AI_TOKEN)
-        self.model = genai.GenerativeModel('gemini-pro')
+        self.model = genai.GenerativeModel('models/gemini-2.5-flash')
     
     def generate_puzzle(self):
         """Генерируем новую загадку"""
